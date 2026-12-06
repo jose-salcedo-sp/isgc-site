@@ -147,7 +147,7 @@ export const faculty = [
   {
     email: "malvarezg@up.edu.mx",
     id: "marcelo",
-    name: "Marcelo Alvarez García",
+    name: "Marcelo Alvarez Garza",
     photo: "/personas/marcelo-alvarez.jpg",
     photoPosition: "center 30%",
   },
