@@ -14,8 +14,8 @@ export interface Palette {
   ring: string;
 }
 
-export const MIN_K = 0.05;
-export const MAX_K = 12;
+const MIN_K = 0.05;
+const MAX_K = 12;
 
 export const clampK = (value: number): number =>
   Math.min(MAX_K, Math.max(MIN_K, value));
@@ -41,7 +41,7 @@ export const readPalette = (root: HTMLElement): Palette => {
 
 const HEX = /^#(?<body>[\da-f]{3}|[\da-f]{6})$/iu;
 
-export const withAlpha = (color: string, alpha: number): string => {
+const withAlpha = (color: string, alpha: number): string => {
   const hex = HEX.exec(color.trim());
   const raw = hex?.groups?.body;
   if (!raw) {
@@ -56,7 +56,7 @@ export const withAlpha = (color: string, alpha: number): string => {
 };
 
 /** Slice borders are the slice's own color, darkened. */
-export const shade = (color: string, factor: number): string => {
+const shade = (color: string, factor: number): string => {
   const hex = HEX.exec(color.trim());
   const raw = hex?.groups?.body;
   if (!raw) {

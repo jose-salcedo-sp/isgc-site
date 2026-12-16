@@ -82,14 +82,13 @@ export const studentResources = [
   },
 ] as const;
 
-export const homepageEvents = [
+const homepageEvents = [
   {
     expiresAt: "2027-12-31",
     href: "https://www.up.edu.mx/escuelas-y-facultades/facultad-de-ingenieria/up-guadalajara-semestre-historico-para-la-facultad-de-ingenieria/",
     id: "icpc",
     pinned: false,
     published: true,
-    reviewDate: "2026-01-05",
     startsAt: "2026-01-05",
   },
   {
@@ -98,7 +97,6 @@ export const homepageEvents = [
     id: "halberd",
     pinned: false,
     published: true,
-    reviewDate: "2026-02-24",
     startsAt: "2026-02-24",
   },
   {
@@ -107,7 +105,6 @@ export const homepageEvents = [
     id: "becas",
     pinned: false,
     published: false,
-    reviewDate: "2026-09-01",
     startsAt: "2026-09-24",
   },
   {
@@ -116,7 +113,6 @@ export const homepageEvents = [
     id: "egresados",
     pinned: false,
     published: false,
-    reviewDate: "2026-09-01",
     startsAt: "2026-10-10",
   },
 ] as const;

@@ -6,7 +6,7 @@ import es from "@/dictionaries/es.json";
 import { hasLocale } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n";
 
-export interface CourseCopy {
+interface CourseCopy {
   description: string;
   name: string;
 }
