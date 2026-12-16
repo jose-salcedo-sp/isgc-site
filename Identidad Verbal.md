@@ -185,8 +185,9 @@ Usar verbos específicos. “Conoce” y “descubre” son válidos, pero no de
 
 ### Nombres y mayúsculas
 
-- Primera mención: **Ingeniería en Sistemas y Gráficas Computacionales (ISGC)**.
-- Menciones posteriores: **ISGC** o **la carrera**, según el contexto.
+- Marca visible: desde octubre de 2026 el sitio se presenta como **Computer Science and Engineering (CSE)** en navbar, títulos, metadatos, JSON-LD e imagen OG. Dominio, logo y redes sociales siguen diciendo ISGC.
+- Nombre oficial: **Ingeniería en Sistemas y Gráficas Computacionales (ISGC)**. Va en el pie, en descripciones SEO y donde importe la precisión institucional (plan, RVOE, trámites).
+- Menciones posteriores: **CSE** o **la carrera**, según el contexto. «Alumno ISGC» o «Egresado ISGC» se conservan en perfiles y citas.
 - Escribir **Universidad Panamericana**, **UP Guadalajara**, **Coordinación**, **Admisiones**, **Servicios Escolares** y **Tu Ruta Ideal** cuando sean nombres de áreas o servicios concretos.
 - Usar mayúscula inicial solo en la primera palabra de títulos y encabezados: “Plan de estudios”, no “Plan de Estudios”.
 - Respetar marcas como GitHub, LinkedIn, LeetCode y Office 365.
@@ -282,7 +283,7 @@ Usar lenguaje neutral. Nunca culpar a la persona ni presentar un callejón sin s
 
 ### Metadatos y texto alternativo
 
-- Título SEO: `[Página] | ISGC`.
+- Título SEO: `[Página] | CSE` (lo agrega `meta.titleTemplate`; la portada usa un título absoluto). Máximo 60 caracteres ya con el sufijo.
 - Descripción: 120–160 caracteres, informativa y sin eslogan repetido.
 - El texto alternativo describe la información útil de la imagen, no empieza con “imagen de”.
 - Si una imagen es decorativa, usar texto alternativo vacío.
@@ -346,4 +347,4 @@ La creatividad se concentra en títulos y transiciones editoriales. La claridad 
 
 ## Fuente editorial vigente
 
-El copy actual se encuentra principalmente en `content/site-content.ts`, las rutas dentro de `app/` y los componentes de `components/`. Esta guía formaliza sus patrones más consistentes y debe actualizarse cuando cambien la audiencia, la propuesta académica o la forma institucional de nombrar programas, áreas y servicios.
+El copy actual vive en los diccionarios `src/dictionaries/es.json`, `en-GB.json` y `en-US.json`. Los nombres y descripciones de materias salen de `src/data/curriculum.json` y `scripts/course-translations.*.json`; los proyectos, de `src/content/projects.ts`, con el español y el inglés de cada uno en la misma entrada. Qué archivo tocar para cada tipo de cambio está en `docs/editar-contenido.md`. Esta guía formaliza sus patrones más consistentes y debe actualizarse cuando cambien la audiencia, la propuesta académica o la forma institucional de nombrar programas, áreas y servicios.

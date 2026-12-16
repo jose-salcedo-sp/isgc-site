@@ -5,22 +5,32 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 
 import { ProjectModel } from "@/components/project-model";
-import type { ProjectMedia } from "@/components/project-showcase";
+import type {
+  ProjectMedia,
+  ProjectMediaLabels,
+} from "@/components/project-showcase";
+import { fill } from "@/lib/i18n";
 
-const tabLabel = (media: ProjectMedia, index: number): string => {
+const tabLabel = (
+  media: ProjectMedia,
+  index: number,
+  labels: ProjectMediaLabels
+): string => {
   if (media.kind === "photo") {
-    return `Foto ${index + 1}`;
+    return fill(labels.photoTab, { n: index + 1 });
   }
-  return media.kind === "video" ? "Video" : "Modelo 3D";
+  return media.kind === "video" ? labels.videoTab : labels.modelTab;
 };
 
 const VideoStage = ({
   captions,
+  labels,
   poster,
   src,
   type,
 }: {
   captions: string;
+  labels: ProjectMediaLabels;
   poster: string;
   src: string;
   type: string;
@@ -37,7 +47,7 @@ const VideoStage = ({
 
   return (
     <video
-      aria-label="Video del proyecto"
+      aria-label={labels.videoAria}
       className="size-full object-cover"
       controls
       playsInline
@@ -47,7 +57,7 @@ const VideoStage = ({
     >
       <source src={src} type={type} />
       <track kind="captions" label="Español" src={captions} srcLang="es" />
-      Tu navegador no puede reproducir este video.
+      {labels.videoFallback}
     </video>
   );
 };
@@ -95,7 +105,13 @@ const MediaGlyph = ({ media }: { media: ProjectMedia }) => {
   );
 };
 
-export const ProjectGallery = ({ media }: { media: ProjectMedia[] }) => {
+export const ProjectGallery = ({
+  labels,
+  media,
+}: {
+  labels: ProjectMediaLabels;
+  media: ProjectMedia[];
+}) => {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const id = useId();
@@ -155,20 +171,21 @@ export const ProjectGallery = ({ media }: { media: ProjectMedia[] }) => {
         {item.kind === "video" && (
           <VideoStage
             captions={item.captions}
+            labels={labels}
             poster={item.poster}
             src={item.src}
             type={item.type}
           />
         )}
         {item.kind === "model" && (
-          <ProjectModel alt={item.alt} src={item.src} />
+          <ProjectModel alt={item.alt} labels={labels} src={item.src} />
         )}
       </div>
 
       <p className="text-piedra mt-3 min-h-10 text-sm">{item.caption}</p>
 
       <div
-        aria-label="Material del proyecto"
+        aria-label={labels.galleryAria}
         aria-orientation="horizontal"
         className="mt-4 flex gap-3 overflow-x-auto pb-2"
         role="tablist"
@@ -178,7 +195,7 @@ export const ProjectGallery = ({ media }: { media: ProjectMedia[] }) => {
           return (
             <button
               aria-controls={panelId}
-              aria-label={tabLabel(entry, index)}
+              aria-label={tabLabel(entry, index, labels)}
               aria-selected={isActive}
               className={`relative h-[4.5rem] w-24 shrink-0 overflow-hidden rounded-lg border-2 transition ${
                 isActive

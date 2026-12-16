@@ -2,6 +2,9 @@ import Image from "next/image";
 
 import { ProjectCoverTile } from "@/components/project-cover-tile";
 import { ProjectGallery } from "@/components/project-gallery";
+import type { Dictionary } from "@/lib/dictionary";
+
+export type ProjectMediaLabels = Dictionary["pages"]["proyectos"]["media"];
 
 export type ProjectMedia =
   | { alt: string; caption: string; kind: "photo"; src: string }
@@ -60,10 +63,11 @@ const ProjectCoverTileStage = ({
 
 const mediaColumn = (
   project: ProjectShowcaseData,
+  mediaLabels: ProjectMediaLabels,
   cover?: { alt: string; src: string }
 ) => {
   if (project.media.length > 0) {
-    return <ProjectGallery media={project.media} />;
+    return <ProjectGallery labels={mediaLabels} media={project.media} />;
   }
   if (cover) {
     return <ProjectCoverStage cover={cover} />;
@@ -74,32 +78,18 @@ const mediaColumn = (
 export const ProjectShowcase = ({
   cover,
   labels,
+  mediaLabels,
   project,
-  showHeading = true,
 }: {
   cover?: { alt: string; src: string };
   labels: { result: string; team: string };
+  mediaLabels: ProjectMediaLabels;
   project: ProjectShowcaseData;
-  showHeading?: boolean;
 }) => (
   <article className="grid items-start gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
-    {mediaColumn(project, cover)}
+    {mediaColumn(project, mediaLabels, cover)}
     <div className="min-w-0">
-      {showHeading ? (
-        <>
-          <p className="text-tinto text-sm font-bold tracking-[0.18em] uppercase">
-            {project.year} · Proyecto
-          </p>
-          <h2 className="text-grafito mt-4 text-4xl leading-[1.05] tracking-[-0.03em] sm:text-5xl">
-            {project.title}
-          </h2>
-        </>
-      ) : null}
-      <p
-        className={`text-piedra max-w-lg text-lg ${showHeading ? "mt-5" : "mt-0"}`}
-      >
-        {project.description}
-      </p>
+      <p className="text-piedra max-w-lg text-lg">{project.description}</p>
 
       {project.team.length > 0 ? (
         <section className="mt-9">

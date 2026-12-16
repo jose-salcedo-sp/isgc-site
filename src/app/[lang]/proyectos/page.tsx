@@ -8,7 +8,7 @@ import {
   SectionHeading,
 } from "@/components/page-frame";
 import { ProjectGridCard } from "@/components/project-grid-card";
-import { projectsSortedByYear } from "@/content/projects";
+import { getProjectsByYear } from "@/content/projects";
 import { getDictionary } from "@/lib/dictionary";
 import { hasLocale } from "@/lib/i18n";
 import type { LocaleParams } from "@/lib/i18n";
@@ -50,7 +50,7 @@ const ProyectosPage = async ({ params }: LocaleParams) => {
           description={copy.exploreDescription}
         />
         <ul className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
-          {projectsSortedByYear.map((project, index) => (
+          {getProjectsByYear(lang).map((project, index) => (
             <li key={project.slug} className="min-h-0">
               <ProjectGridCard
                 dict={dict}

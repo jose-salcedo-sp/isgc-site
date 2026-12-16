@@ -1,6 +1,6 @@
 # Identidad visual de ISGC
 
-Esta guía define la apariencia vigente del sitio de **Ingeniería en Sistemas y Gráficas Computacionales (ISGC)**. Es la referencia para diseñar, desarrollar y revisar cualquier página, sección o componente nuevo. Si una propuesta contradice estas reglas, debe justificarse como una excepción y revisarse antes de integrarla.
+Esta guía define la apariencia vigente del sitio de **Ingeniería en Sistemas y Gráficas Computacionales (ISGC)**, que desde octubre de 2026 se presenta como **Computer Science and Engineering (CSE)** en la marca visible (`DESARROLLO-ISGC.md`, §7). Es la referencia para diseñar, desarrollar y revisar cualquier página, sección o componente nuevo. Si una propuesta contradice estas reglas, debe justificarse como una excepción y revisarse antes de integrarla.
 
 La intención general es una identidad **académica, contemporánea, cálida y rigurosa**, con una proporción aproximada de **70 % institucional y 30 % exploratoria**. La interfaz debe sentirse clara y confiable antes que llamativa; la energía visual aparece en geometrías, movimiento y pequeños detalles relacionados con código, datos y gráficas.
 
@@ -8,7 +8,7 @@ La intención general es una identidad **académica, contemporánea, cálida y r
 
 1. **Claridad primero.** La jerarquía debe permitir entender la página al recorrer títulos, textos breves y acciones.
 2. **Institucional sin rigidez.** El tinto, el marfil y el grafito sostienen la identidad; el dorado se usa con moderación.
-3. **Superficies ligeras.** Las tarjetas se separan por color, espacio y sombras suaves, no por contornos constantes.
+3. **Superficies ligeras.** Desde octubre de 2026 se prefieren tipografía, reglas y bandas de color antes que tarjetas. Cuando una tarjeta hace falta, se separa por color, espacio y sombras suaves, no por contornos constantes.
 4. **Tecnología con intención.** Retículas, trazos, órbitas, numeración y símbolos como `{ }` se reservan para momentos editoriales o exploratorios.
 5. **Movimiento breve y útil.** Las animaciones refuerzan jerarquía y respuesta, sin distraer ni bloquear el contenido.
 6. **Una sola familia visual.** Todas las rutas deben compartir tipografía, paleta, radios, espaciado y comportamiento de interacción.
@@ -18,18 +18,20 @@ La intención general es una identidad **académica, contemporánea, cálida y r
 | Token | Valor | Uso principal |
 | --- | --: | --- |
 | Tinto | `#8A1538` | Marca, encabezados de página, CTA, enlaces y datos destacados |
-| Dorado | `#B08D4F` | Subrayados, acentos, detalles gráficos y estados puntuales |
+| Dorado | `#B08D4F` (marca) · `#8B6427` (token `dorado` en código) | Subrayados, acentos, detalles gráficos y estados puntuales |
 | Marfil | `#F7F4EE` | Fondo cálido principal y alternancia de secciones |
 | Marfil secundario | `#EFEAE2` | Variación de superficie cuando sea necesaria |
 | Grafito | `#262326` | Texto principal, fondos oscuros y pie de página |
 | Piedra | `#625D59` | Texto secundario, descripciones y pies de imagen |
 | Blanco | `#FFFFFF` | Tarjetas, fondos alternos y texto sobre superficies oscuras |
 
+El token `dorado` del código es más oscuro que el dorado de marca porque `#B08D4F` sobre blanco da 3,1:1 y `#8B6427` da 5,3:1, suficiente para texto AA. `#B08D4F` queda en la selección de texto y en la imagen OG.
+
 Colores auxiliares ya presentes:
 
 - **Dorado claro `#E2C58F`:** texto o trazos sobre tinto y grafito; no sustituye al dorado base en fondos claros.
-- **Tinto oscuro `#5D1028`:** foco visible y detalles de alto contraste.
-- **Tinto hover `#70112E`:** oscurecimiento de acciones principales.
+- **Tinto oscuro `#5D1028`:** foco visible, fondo del navbar y detalles de alto contraste.
+- **Tinto hover `#70112E`:** oscurecimiento de acciones principales (botón de Proyectos) y final del degradado de la imagen OG.
 
 ### Proporción y contraste
 
@@ -43,12 +45,12 @@ Colores auxiliares ya presentes:
 
 ## 3. Tipografía
 
-La familia única es **Satoshi**, cargada desde Fontshare en pesos `400`, `500` y `700`, con `Arial, sans-serif` como respaldo. Las utilidades `font-sans` y `font-serif` apuntan deliberadamente a Satoshi: los títulos no usan una serif real.
+La familia única es **Satoshi** (Fontshare), alojada en el propio sitio con `next/font/local` (`src/fonts/`) en pesos `400`, `500` y `700`, con `Arial, sans-serif` como respaldo. Las utilidades `font-sans` y `font-serif` apuntan deliberadamente a Satoshi: los títulos no usan una serif real.
 
 | Nivel | Tamaño de referencia | Peso / interlineado | Uso |
 | --- | --- | --- | --- |
-| Hero principal | `clamp(1.9rem, 4vw, 3.25rem)` | 700 / 1.08 | Portada |
-| H1 interior | 30–48 px | 700 / cerrado | Introducción de cada ruta |
+| Hero principal | `clamp(2.6rem, 7.2vw, 6.75rem)` | 700 / 0.98 | Portada (`.hero-title`) |
+| H1 interior | 36–60 px; 48–128 px con `display` | 700 / 1.05 (0.95 con `display`) | Introducción de cada ruta (`PageIntro`) |
 | H2 | 36–48 px | 700 / cerrado | Inicio de sección |
 | H3 | 24–30 px | 700 / 1.15–1.25 | Tarjetas y subsecciones |
 | Cuerpo destacado | 18–20 px | 400–500 / relajado | Introducciones y mensajes clave |
@@ -57,7 +59,7 @@ La familia única es **Satoshi**, cargada desde Fontshare en pesos `400`, `500` 
 
 Reglas:
 
-- Títulos en negrita, con `letter-spacing: -0.025em`; el hero puede cerrar hasta `-0.035em`.
+- Títulos en negrita, con `letter-spacing: -0.025em`. Los H1 interiores cierran a `-0.035em`; el hero y los títulos `display`, a `-0.05em`.
 - Párrafos con ancho controlado, normalmente `max-w-2xl` (aprox. 60–70 caracteres).
 - Usar mayúsculas espaciadas únicamente en microdetalles gráficos, nunca como estilo habitual de navegación o contenido.
 - La monoespaciada se limita a símbolos, números técnicos o elementos de ilustración.
@@ -82,9 +84,10 @@ Las secciones estructurales ocupan todo el ancho del fondo y alternan **blanco /
 - **Tarjetas e imágenes:** `16px` (`rounded-card`).
 - **Paneles visuales inmersivos:** hasta `18px`.
 - **Botones tipo cápsula, campos y avatares:** `9999px` (`rounded-full`).
-- **Navegación compacta:** radio pequeño, aproximadamente `4px`.
+- **Acciones del hero, filas de recursos y logo del navbar:** `8–10px`.
+- **Navbar:** pastilla completa al flotar y selector en pastilla.
 
-No mezclar radios arbitrarios. El radio de 16 px es la firma principal de las superficies.
+No mezclar radios arbitrarios. El radio de 16 px es la firma principal de las tarjetas.
 
 ### Bordes
 
@@ -97,7 +100,7 @@ No mezclar radios arbitrarios. El radio de 16 px es la firma principal de las su
 
 Las sombras deben sugerir elevación, no volumen pesado:
 
-- Sombra de tarjeta: `0 10px 28px #2623260B, 0 2px 5px #26232604`.
+- Sombra de tarjeta: `0 10px 28px #2623260B, 0 2px 5px #26232604`. `globals.css` la aplica a todo `.rounded-card` que no sea imagen, fuera de las capas de Tailwind, así que una utilidad `shadow-*` en la misma tarjeta no la reemplaza.
 - Sombra amplia disponible: `0 16px 48px rgba(38, 35, 38, 0.10)`.
 - Hover de proyecto: `0 20px 40px #26232612`.
 
@@ -107,10 +110,10 @@ Evitar sombras negras duras, halos de color y efectos de vidrio. Una tarjeta sob
 
 ### Encabezado e introducciones
 
-- Header sticky tinto, logo blanco, nombre **ISGC** y campus.
-- Navegación blanca con baja opacidad; al hover aumenta el contraste y aparece un fondo blanco sutil.
-- Cada ruta interior inicia con un bloque tinto: H1 blanco, descripción blanca al 80 % y, cuando corresponda, una composición geométrica de capítulo.
-- El hero de portada usa una retícula 55/45 aproximada: mensaje a la izquierda y visual oscuro a la derecha; en móvil se apilan.
+- Navbar fijo en tinto oscuro `#5D1028`, con logo blanco y la sigla **CSE**. En la parte superior ocupa todo el ancho; al hacer scroll se recorta en una pastilla flotante, se oculta al bajar y vuelve al subir o al acercar el cursor (`site-header.tsx`).
+- Navegación blanca al 80 %; al hover o foco aparece un selector blanco translúcido en pastilla y, si la sección tiene subpáginas, un panel dentro de la misma barra.
+- Cada ruta interior abre con `PageIntro`: migas, H1 y descripción. El fondo cambia por página (tinto, grafito, marfil o blanco) para que ninguna apertura se repita; sobre tinto o grafito el texto es blanco y la descripción va al 80 %.
+- El hero de portada es tinto, con el texto abajo a la izquierda y la tetera de Utah en 3D en la mitad derecha (54 % del ancho desde 1024 px; franja superior en móvil). Con JavaScript, el hero mide 190 % de la pantalla y el scroll lleva la tetera de vértices a malla y a superficie.
 
 ### Tarjetas
 
@@ -173,7 +176,7 @@ Una sección nueva debe construirse, salvo razón funcional en contra, con este 
     description="Una frase breve que explique su propósito."
   />
   <div className="grid gap-4 md:grid-cols-3">
-    <article className="rounded-card bg-white p-6 shadow-soft/50">
+    <article className="rounded-card bg-white p-6">
       <h3 className="font-serif text-2xl text-grafito">Título de tarjeta</h3>
       <p className="mt-3 text-piedra">Descripción concreta.</p>
       <a className="mt-5 inline-flex font-semibold text-tinto underline decoration-dorado decoration-2 underline-offset-4">
@@ -199,4 +202,4 @@ Una sección nueva debe construirse, salvo razón funcional en contra, con este 
 
 ## Fuente técnica vigente
 
-Los tokens principales viven en `tailwind.config.ts`; las reglas globales y de movimiento visual, en `app/globals.css`; los patrones estructurales, en `components/page-frame.tsx`. Esta guía describe el sistema actual y debe actualizarse cuando cambie alguno de esos fundamentos.
+Los tokens principales viven en el bloque `@theme` de `src/app/globals.css` (Tailwind v4 no usa `tailwind.config.ts`); las reglas globales y de movimiento, en el mismo archivo y en `src/components/site-motion.tsx`; los patrones estructurales, en `src/components/page-frame.tsx`. Esta guía describe el sistema actual y debe actualizarse cuando cambie alguno de esos fundamentos.

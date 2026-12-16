@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { ProjectDetailView } from "@/components/project-detail-view";
-import { getProject, projects } from "@/content/projects";
+import { getProject, projectSlugs } from "@/content/projects";
 import { getDictionary } from "@/lib/dictionary";
 import { hasLocale } from "@/lib/i18n";
 import { projectMetadata } from "@/lib/page-metadata";
@@ -14,7 +14,7 @@ interface ProjectPageProps {
 }
 
 export const generateStaticParams = () =>
-  projects.map((project) => ({ slug: project.slug }));
+  projectSlugs.map((slug) => ({ slug }));
 
 export const generateMetadata = async ({
   params,
@@ -23,7 +23,7 @@ export const generateMetadata = async ({
   if (!hasLocale(lang)) {
     return {};
   }
-  const project = getProject(slug);
+  const project = getProject(slug, lang);
   if (!project) {
     return {};
   }
@@ -35,7 +35,7 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
   if (!hasLocale(lang)) {
     notFound();
   }
-  const project = getProject(slug);
+  const project = getProject(slug, lang);
   if (!project) {
     notFound();
   }

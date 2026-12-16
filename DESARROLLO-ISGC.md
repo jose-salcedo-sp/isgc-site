@@ -1,6 +1,8 @@
 # ISGC · Dirección de desarrollo web
 
-Dirección editorial y técnica · 7 septiembre 2026 · Implementación en curso.
+Dirección editorial y técnica · 7 septiembre 2026 · Implementación en curso. Última revisión: 15 de diciembre de 2026.
+
+Las secciones 1 a 5 registran la propuesta inicial. Las secciones posteriores la sustituyen cuando se contradicen; la §8 resume lo que cambió después de octubre. Para reglas vigentes de diseño y redacción, consulta `Identidad Visual.md` e `Identidad Verbal.md`.
 
 **Objetivo:** una puerta de entrada a la carrera y una herramienta cotidiana para su comunidad, con igual prioridad para aspirantes y alumnos. Identidad académica contemporánea, cálida y rigurosa; fotografía real, proyectos explicados y navegación directa.
 
@@ -31,9 +33,11 @@ Se conservan los dos tonos solicitados del mockup; su equivalencia con el manual
 | Grafito     | `#262326` | Texto principal y pie de página         |
 | Gris piedra | `#625D59` | Texto secundario                        |
 
+En código, el token `dorado` vale `#8B6427` desde el PR #15: el `#B08D4F` original tiene un contraste de 3,1:1 sobre blanco y no alcanza AA para texto. `#B08D4F` sigue en la selección de texto y en la imagen OG.
+
 Fondos claros dominantes; tinto concentrado en jerarquía y dorado escaso. Texto grafito sobre dorado; evitar dorado como texto pequeño sobre blanco. Verificar contrastes de todas las combinaciones y estados antes de publicar.
 
-Tipografía propuesta: Source Sans 3 para navegación y lectura; Source Serif 4 solo en títulos editoriales. Cuerpo de 16–18 px, líneas de 60–70 caracteres. Retícula máxima de 1200 px, 12 columnas en escritorio y una columna en móvil; márgenes de 20–24 px. Espaciado generoso, bordes discretos y radios de 8 px. Fotografías de alumnos trabajando, laboratorios y resultados con pies informativos. Sin gradientes protagonistas, carruseles automáticos ni hexágonos decorativos repetidos. Usar el logo blanco sobre tinto; solicitar original vectorial antes de ampliarlo.
+Tipografía propuesta (sustituida por Satoshi en la §6): Source Sans 3 para navegación y lectura; Source Serif 4 solo en títulos editoriales. Cuerpo de 16–18 px, líneas de 60–70 caracteres. Retícula máxima de 1200 px, 12 columnas en escritorio y una columna en móvil; márgenes de 20–24 px. Espaciado generoso, bordes discretos y radios de 8 px. Fotografías de alumnos trabajando, laboratorios y resultados con pies informativos. Sin gradientes protagonistas, carruseles automáticos ni hexágonos decorativos repetidos. Usar el logo blanco sobre tinto; solicitar original vectorial antes de ampliarlo.
 
 ## 3. Layout final
 
@@ -56,12 +60,12 @@ Tipografía propuesta: Source Sans 3 para navegación y lectura; Source Serif 4 
 | `/carrera` | Perfil, cómo se aprende, equipo académico, plan por semestre, especialidades, doble carrera, campo profesional y FAQ de ingreso |
 | `/hall-of-fame` | Egresados destacados y sus testimonios; cada perfil se publica con autorización |
 | `/aspirantes` | Proceso oficial de admisión, becas/financiamiento, visita y contacto de Admisiones |
-| `/alumnos` | Avisos → accesos frecuentes → recursos agrupados en estudio, trámites y desarrollo profesional; filtro local por nombre |
+| `/recursos` (antes `/alumnos`, que ahora redirige) | Avisos → accesos frecuentes → recursos agrupados en estudio, trámites y desarrollo profesional; filtro local por nombre |
 | `/proyectos` | Proyectos actuales y Media Lab; ficha con problema, proceso, resultado, fecha y equipo; historia en archivo |
 | `/avisos` | Noticias, eventos y convocatorias vigentes |
 | `/oportunidades` | Prácticas y empleo, orientación CV/LinkedIn/GitHub, portales; vacantes propias solo si existe responsable |
 
-En Alumnos se conservan Office 365, GPA Calculator, pagos, Tesorería, LeetCode, reglamentos, kardex y servicios escolares. En móvil: texto antes de imagen, listas verticales y acordeones solo para contenido secundario; sin navegación horizontal obligatoria ni plan oculto en pestañas.
+En Recursos se conservan Office 365, GPA Calculator, pagos, Tesorería, LeetCode, reglamentos, kardex y servicios escolares. En móvil: texto antes de imagen, listas verticales y acordeones solo para contenido secundario; sin navegación horizontal obligatoria ni plan oculto en pestañas.
 
 ## 4. Voz de ISGC
 
@@ -86,7 +90,7 @@ Ejemplo aspirantes: «Aprende a diseñar software y sistemas computacionales con
 La dirección vigente conserva una base institucional y profesional, con acentos juveniles inspirados en interfaces de videojuegos. El 70/30 expresa una intención visual, no una cuota de elementos.
 
 - Mantener Satoshi para lectura y títulos con mayor peso. Monoespaciada solo en etiquetas técnicas pequeñas.
-- Conservar tinto, marfil y grafito, con dorado puntual. Radios de 8 px y acciones claras para ambas audiencias.
+- Conservar tinto, marfil y grafito, con dorado puntual. Radios de 8 px en acciones y filas, 16 px en tarjetas (`rounded-card`), y acciones claras para ambas audiencias.
 - Concentrar retículas, geometría tridimensional, numeración y respuestas breves al hover/foco en exploración y proyectos. Respetar movimiento reducido.
 - Hero compacto con nombre de carrera principal y eslogan secundario. Usar una ilustración vectorial identificable como tal mientras no existan fotografías propias verificadas.
 - No presentar ejemplos como proyectos actuales, ni distribuciones de materias sin validar como un plan oficial. Los eventos pendientes de confirmación permanecen sin publicar; el filtro de caducidad se evalúa en servidor en cada solicitud.
@@ -105,16 +109,28 @@ Esta dirección sustituye al ajuste de tarjetas flotantes: menos cards, más tip
 - La carrera se presenta como **Computer Science and Engineering (CSE)** en textos, metadatos, JSON-LD e imagen OG. Siguen diciendo ISGC el dominio, el archivo del logo y las cuentas de redes sociales.
 - **Se eliminó `/comunidad`.** El equipo académico vive en la sección Comunidad de la home y `/comunidad` redirige de forma permanente a `/#comunidad` (`next.config.ts`).
 - **Contacto de Coordinación:** `malvarezg@up.edu.mx`, con agenda de citas y formulario de justificación de faltas en Recursos.
-- **Media Lab** pasa a ser «Archivo histórico» y se quitó «Campo profesional» de Carrera.
+- **Media Lab** pasa a ser «Archivo histórico». También se quitó «Campo profesional» de Carrera, pero el PR #24 la restauró.
 - **Links:** el reset de `a`, `button` e `input` vive ahora en `@layer base`, así que las clases de Tailwind de color y peso sí aplican.
 - **Navbar:** es flotante, con paneles por sección y fondo tinto oscuro (`#5D1028`).
 - **Home:** tetera de Utah en 3D, historia en scroll y las 57 materias en movimiento.
 
 **Dependencias nuevas**
 
-- `three` y `@types/three`: solo para la tetera del hero. Pesa unos 150 KB comprimido y se descarga aparte, después de que la página es interactiva.
+- `three` y `@types/three`: al fusionarse esta rama, solo para la tetera del hero. Pesa unos 150 KB comprimido y se descarga aparte, después de que la página es interactiva. Desde el PR #29 también carga el visor 3D opcional de los proyectos.
 - `lenis`: smooth scroll en escritorio. En móvil el scroll táctil sigue siendo nativo.
 
-**Nota para los PRs**
+La rama se fusionó completa en el PR #23.
 
-Los commits de la rama están separados por sección, pero no compilan por separado: `globals.css` y los diccionarios mezclan cambios de todas las secciones. El sitio compila y pasa `verify` en el último commit. Lo más sencillo es abrir un solo PR con toda la rama; si se quieren PRs por sección, primero hay que partir esos dos archivos.
+## 8. Cambios posteriores · octubre a diciembre 2026
+
+- **#24:** vuelve la sección «Campo profesional» a Carrera.
+- **#25:** Oportunidades regresa a la barra de navegación. Los avisos llevan enlace propio, los fijados van primero y la cuenta regresiva se calcula en el servidor. Carrera gana especialidades descritas y una sección de doble carrera.
+- **#26 y #27:** la sección de dirección en la portada y el pie muestran a Bernardo Moya de la Mora (director) y a Marcelo Alvarez (coordinador) con sus correos.
+- **#28:** la superficie de la tetera aparece con un corte que sube desde la base, y el selector del navbar pasa a ser una pastilla.
+- **#29:** Proyectos es una cuadrícula renderizada en servidor con fichas estáticas en `/proyectos/[slug]`, generadas desde `src/content/projects.ts`. Cada ficha entra al sitemap en los tres idiomas.
+- **#30:** el contenido de ejemplo se sustituye por datos de fuentes públicas de la UP: 13 proyectos reales, siete especialidades vigentes en Guadalajara, preguntas de admisión, tres perfiles en Egresados y dos avisos. Las fotos del director y del coordinador reemplazan los avatares con iniciales.
+- **#31:** el nombre del coordinador queda como Marcelo Alvarez Garza.
+
+**Pendiente al 15 de diciembre de 2026:** la sección de doble carrera en Carrera sigue con texto Lorem ipsum en los tres idiomas.
+
+**Proyectos en inglés (diciembre 2026):** cada proyecto de `src/content/projects.ts` lleva su texto en inglés en `en`, compartido por `en-GB` y `en-US`; `getProject()` y `getProjectsByYear()` lo devuelven en el idioma de la página. Los textos del visor 3D y de la galería viven en `pages.proyectos.media` de los diccionarios. Es una solución provisional: los proyectos se moverán después a una fuente dinámica.

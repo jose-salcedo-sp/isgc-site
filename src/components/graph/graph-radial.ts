@@ -7,7 +7,7 @@ import {
   nodeRadius,
 } from "./graph-theme";
 
-export interface RadialNeighbor {
+interface RadialNeighbor {
   edge: string;
   edgeId: string;
   id: string;
@@ -35,7 +35,7 @@ export interface RadialNode {
   y: number;
 }
 
-export interface RadialEdge {
+interface RadialEdge {
   a: string;
   b: string;
   label: string;

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { projects } from "@/content/projects";
+import { projectSlugs } from "@/content/projects";
 import { locales, localizedPath, sitePaths } from "@/lib/i18n";
 import { siteLastModified, siteUrl } from "@/lib/site";
 
@@ -25,10 +25,15 @@ const staticEntries = (): MetadataRoute.Sitemap =>
   locales.flatMap((locale) =>
     sitePaths.map((path) => {
       const { changeFrequency, priority } = routeConfig[path];
-      const languages: Record<string, string> = {};
-      for (const item of locales) {
-        languages[item] = `${siteUrl}${localizedPath(item, path)}`;
-      }
+      const languages = {
+        "x-default": `${siteUrl}${localizedPath("es", path)}`,
+        ...Object.fromEntries(
+          locales.map((item) => [
+            item,
+            `${siteUrl}${localizedPath(item, path)}`,
+          ])
+        ),
+      } satisfies Record<string, string>;
 
       return {
         alternates: { languages },
@@ -42,8 +47,8 @@ const staticEntries = (): MetadataRoute.Sitemap =>
 
 const projectEntries = (): MetadataRoute.Sitemap =>
   locales.flatMap((locale) =>
-    projects.map((project) => {
-      const slugPath = `/proyectos/${project.slug}`;
+    projectSlugs.map((slug) => {
+      const slugPath = `/proyectos/${slug}`;
       const path = localizedPath(locale, slugPath);
       const languages = {
         "x-default": `${siteUrl}${localizedPath("es", slugPath)}`,

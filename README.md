@@ -1,50 +1,49 @@
-# ISGC Site
+# Sitio de CSE
 
-Personal site built with Next.js, React Compiler, Ultracite (oxlint + anti-slop), Vitest, Knip, jscpd, and React Doctor.
+Sitio de la carrera Computer Science and Engineering (CSE) de la Universidad Panamericana, campus Guadalajara. El nombre oficial de la carrera es Ingeniería en Sistemas y Gráficas Computacionales (ISGC). El sitio atiende a aspirantes, alumnos y egresados en español (`/es`), inglés británico (`/en-GB`) e inglés estadounidense (`/en-US`).
 
 ## Stack
 
 Next.js 16 App Router · React 19 · React Compiler · Tailwind v4 · motion · three.js · Lenis · Vitest · Ultracite · React Doctor
 
-## Quickstart
+## Para empezar
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Abre [http://localhost:3000](http://localhost:3000).
 
-## Quality gates
+## Validaciones
 
-| Command            | Purpose                                        |
-| ------------------ | ---------------------------------------------- |
-| `npm run verify`   | typecheck + lint + test + build                |
-| `npm run doctor`   | React Doctor health scan (80+ required on PRs) |
-| `npm run deadcode` | Knip unused code report                        |
-| `npm run dupes`    | jscpd duplicate detection                      |
+| Comando | Para qué |
+| --- | --- |
+| `npm run verify` | tipos + lint + pruebas + build |
+| `npm run doctor` | revisión de React Doctor (80 o más para aprobar los PRs) |
+| `npm run deadcode` | código sin usar con knip |
+| `npm run dupes` | código duplicado con jscpd |
 
 ## CI
 
-- **verify** — runs on every PR and push to `main`
-- **React Doctor** — full-project scan on PRs; requires 80+ score and zero new errors
+- **verify** corre en cada PR y en cada push a `main`. Primero aplica `npm run fix`, así que el formato nunca hace fallar un PR; en `main` hace commit de esas correcciones.
+- **React Doctor** revisa el proyecto completo en los PRs y en cada push a `main`. El mínimo de 80 solo se exige en los PRs.
 
-PRs to `main` require code owner approval (see `.github/CODEOWNERS`).
+Los PRs a `main` necesitan la aprobación del dueño del código (ver `.github/CODEOWNERS`).
 
 ## SEO
 
-Site metadata, sitemap, robots, and JSON-LD live under `src/app/` with shared constants in `src/lib/site.ts`. Production URL is set via `NEXT_PUBLIC_SITE_URL` (falls back to Vercel production URL or `http://localhost:3000`). Sitemap and robots are served at `/sitemap.xml` and `/robots.txt`. Route metadata and sitemap coverage are checked by `src/lib/seo.test.ts` — run `npm run test -- src/lib/seo.test.ts` after changing route metadata.
+Metadatos, sitemap, robots y JSON-LD viven en `src/app/`, con las constantes compartidas en `src/lib/site.ts`. La URL de producción se define con `NEXT_PUBLIC_SITE_URL`; sin ella, el sitio usa `https://isgc-site.vercel.app`, también en desarrollo local. `GOOGLE_SITE_VERIFICATION` es opcional. El sitemap y robots se sirven en `/sitemap.xml` y `/robots.txt`. `src/lib/seo.test.ts` revisa los metadatos y la cobertura del sitemap; córrelo con `npm run test -- src/lib/seo.test.ts` después de cambiar metadatos de alguna ruta.
 
-## Animation, 3D and scroll
+## Animación, 3D y scroll
 
-- **motion** drives every animation. Scroll reveals and pointer effects are opt-in through data attributes handled in `src/components/site-motion.tsx` (see the comments there):
-  - `data-reveal`: `mask`, `wipe`, `line`, `draw`, `sweep`, `off`, or any other value for fade and rise. Use `data-delay` to wait before playing. Without attributes, every `h2` and every direct child of a `.grid` already animate.
-  - `data-intro="0"`–`"3"`: load entrance order.
-  - `data-follow`, `data-count`, `data-magnetic`, `data-tilt`.
-- Content is never hidden without JavaScript, and everything respects `prefers-reduced-motion`.
-- **three.js** renders only the home hero teapot (`src/components/teapot-scene.ts`). It is loaded with a dynamic import after the page is interactive and uses lighter settings on low-power devices.
-- **Lenis** smooths wheel and trackpad scrolling (`src/components/smooth-scroll.tsx`). Any element with its own scroll area or wheel handling needs `data-lenis-prevent`, like the mobile menu.
+motion anima el sitio, three.js dibuja la tetera de la portada y el visor 3D opcional de los proyectos, y Lenis suaviza la rueda del mouse. Varias animaciones se aplican solas; antes de tocar componentes visuales, lee `docs/movimiento.md`.
 
-## Agent context
+## Documentación
 
-Read `AGENTS.md` and `.cursor/rules/` before making changes.
+- `AGENTS.md`: reglas globales, comandos y estructura. Léelo antes de cambiar código.
+- `docs/i18n.md`: sistema de idiomas.
+- `docs/movimiento.md`: animación, scroll y navbar.
+- `docs/editar-contenido.md`: qué archivos tocar para cambiar contenido a mano.
+- `Identidad Visual.md` e `Identidad Verbal.md`: diseño y redacción.
+- `DESARROLLO-ISGC.md`: historia de las decisiones.

@@ -9,6 +9,7 @@
   ],
   "project": ["src/**/*.{ts,tsx}"],
   "ignore": ["**/*.test.ts"],
+  "ignoreDependencies": ["tailwindcss"],
   "rules": {
     "files": "error",
     "exports": "error",

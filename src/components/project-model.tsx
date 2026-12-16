@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { createModelViewer } from "@/components/project-model-scene";
+import type { ProjectMediaLabels } from "@/components/project-showcase";
 
 type ModelStatus = "idle" | "loading" | "ready" | "error";
 
@@ -24,7 +25,15 @@ const ModelBackdrop = () => (
   </div>
 );
 
-export const ProjectModel = ({ alt, src }: { alt: string; src: string }) => {
+export const ProjectModel = ({
+  alt,
+  labels,
+  src,
+}: {
+  alt: string;
+  labels: ProjectMediaLabels;
+  src: string;
+}) => {
   const [status, setStatus] = useState<ModelStatus>("idle");
   const canvas = useRef<HTMLCanvasElement>(null);
   const dispose = useRef<(() => void) | null>(null);
@@ -92,7 +101,7 @@ export const ProjectModel = ({ alt, src }: { alt: string; src: string }) => {
             {status === "idle" && (
               <div className="max-w-xs">
                 <p className="text-xs font-bold tracking-[0.18em] text-[#e2c58f] uppercase">
-                  Modelo 3D
+                  {labels.modelTab}
                 </p>
                 <button
                   className="text-grafito hover:bg-marfil mt-4 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 font-bold"
@@ -101,29 +110,27 @@ export const ProjectModel = ({ alt, src }: { alt: string; src: string }) => {
                   }}
                   type="button"
                 >
-                  Explorar en 3D <span aria-hidden="true">↗</span>
+                  {labels.modelExplore} <span aria-hidden="true">↗</span>
                 </button>
-                <p className="mt-3 text-sm text-white/70">
-                  Arrastra para girar. Rueda para acercar.
-                </p>
+                <p className="mt-3 text-sm text-white/70">{labels.modelHint}</p>
               </div>
             )}
 
             {status === "loading" && (
               <output className="block font-semibold text-white">
-                Cargando modelo 3D…
+                {labels.modelLoading}
               </output>
             )}
 
             {status === "error" && (
               <output className="block max-w-xs text-white">
-                No se pudo cargar el modelo.{" "}
+                {labels.modelError}{" "}
                 <a
                   className="text-[#e2c58f] underline underline-offset-4"
                   download
                   href={src}
                 >
-                  Descarga el archivo .glb
+                  {labels.modelDownload}
                 </a>
                 .
               </output>

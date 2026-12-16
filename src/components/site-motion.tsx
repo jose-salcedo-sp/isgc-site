@@ -433,8 +433,8 @@ export const SiteMotion = () => {
     // a new route; a first load never shows it.
     if (sheet && curtainFrom.current && curtainFrom.current !== pathname) {
       curtainFrom.current = null;
-      // router.push() after the curtain lands at the top; jump to the
-      // anchor (e.g. /carrera#mapa) while the curtain still covers the page.
+      // router.push() leaves the new page at the top, so jump to the anchor
+      // (e.g. /carrera#mapa) while the curtain still covers the page.
       if (location.hash) {
         const raw = location.hash.slice(1);
         let id = raw;
