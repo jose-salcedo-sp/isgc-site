@@ -286,7 +286,7 @@ body {
 /* ------------------------------------------------------------------
    Home: render hero (render-hero.tsx)
    The hero is taller than the screen while JavaScript runs, so its content
-   stays sticky while scroll moves the knot through the render stages.
+   stays sticky while scroll moves the teapot through the render stages.
    ------------------------------------------------------------------ */
 .render-hero {
   position: relative;
@@ -539,8 +539,8 @@ button {
 }
 
 /* Micro-interactions: the underline opens up, arrows point the way and
-   buttons give a little under the finger. Purely decorative, so every state
-   is also reachable by keyboard focus. */
+   buttons give a little under the finger. Each hover effect also runs on
+   keyboard focus. */
 a > span[aria-hidden="true"] {
   display: inline-block;
   transition: translate 220ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -576,9 +576,9 @@ button:active {
   }
 }
 /* The clip and the movement share the same distance, so the text slides up
-   from behind its own baseline. */
-/* The clip reaches past the box (negative insets) so descenders and accents
-   of tight headings are never cut, same as the scroll mask in site-motion. */
+   from behind its own baseline. The final clip reaches past the box
+   (negative insets) so descenders and accents of tight headings are never
+   cut, same as the scroll mask in site-motion. */
 @keyframes intro-mask {
   from {
     clip-path: inset(0 -10% 100% -10%);

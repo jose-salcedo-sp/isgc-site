@@ -338,8 +338,6 @@ export const createTeapotScene = async ({
   let lastTime = 0;
   let lastStage = -1;
 
-  // Draws one frame, then asks for another only while something is still
-  // moving: the intro, the mouse easing, or a scroll stage change.
   // Draws a frame and asks for the next one. When only the idle turn is
   // moving, frames are spaced to 30 fps.
   let calm = false;
@@ -419,7 +417,7 @@ export const createTeapotScene = async ({
   };
   window.addEventListener("pointermove", onPointerMove, { passive: true });
 
-  // Off screen, nothing draws; coming back draws the current state once.
+  // Off screen, the loop stops; coming back restarts it at full rate.
   const visibility = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     if (visible) {

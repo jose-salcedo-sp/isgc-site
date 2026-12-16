@@ -22,8 +22,7 @@ export const proxy = (request: NextRequest) => {
   }
 
   const locale = negotiateLocale(request.headers.get("accept-language"));
-  const path = pathname === "/" ? "/" : pathname;
-  request.nextUrl.pathname = localizedPath(locale, path);
+  request.nextUrl.pathname = localizedPath(locale, pathname);
   return NextResponse.redirect(request.nextUrl);
 };
 

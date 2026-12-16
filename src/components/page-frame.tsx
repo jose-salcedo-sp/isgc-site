@@ -53,8 +53,8 @@ const introTones = {
 };
 
 /*
- * Every route opens with a breadcrumb, a title and a short description; each
- * page composes the rest so no two openings look alike:
+ * Every interior route opens with a breadcrumb, a title and a short
+ * description; each page composes the rest so no two openings look alike:
  * - `tone`: background of the opening band.
  * - `display`: oversized title, for short titles.
  * - `aside`: a right-hand column (facts, quick links…).

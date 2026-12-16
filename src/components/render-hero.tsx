@@ -8,11 +8,12 @@ import type { TeapotScene } from "@/components/teapot-scene";
 
 /*
  * Hero canvas: the Utah teapot going from vertices to wireframe to a
- * smooth-shaded surface as you scroll (scene in teapot-scene.ts).
+ * flat-shaded surface as you scroll (scene in teapot-scene.ts).
  *
- * three.js loads after the page is interactive, so the hero text never
- * waits for it. Scroll is tracked right away, so the hero has its final
- * height from the first paint.
+ * three.js loads 300 ms after hydration, so the hero text never waits for
+ * it. Scroll tracking and the taller scrub height start at hydration,
+ * before the scene exists, so the hero does not change height when the
+ * teapot appears.
  */
 
 const isLowPowerDevice = (): boolean => {
@@ -46,7 +47,7 @@ export const RenderHeroCanvas = ({ label }: { label: string }) => {
       stopScroll = scroll(
         (progress: number) => {
           stage = progress;
-          // The scene only draws when something changes.
+          // Back to full frame rate while the stage changes.
           teapot?.wake();
         },
         { offset: ["start start", "end end"], target: section }
