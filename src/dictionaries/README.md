@@ -1,11 +1,7 @@
-# Dictionaries
+# Diccionarios
 
-Edit these JSON files to change site copy. Do not change keys, only values.
+Todo el texto visible del sitio, un archivo por idioma: `es.json` (idioma base, de él sale el tipo), `en-GB.json` y `en-US.json`. Mantén las mismas claves y los arreglos en el mismo orden en los tres.
 
-| File         | Language                  |
-| ------------ | ------------------------- |
-| `es.json`    | Spanish (source language) |
-| `en-GB.json` | English (United Kingdom)  |
-| `en-US.json` | English (United States)   |
+La sección `courses` la genera `scripts/sync-course-translations.mjs`; no la edites a mano.
 
-Keep the same keys in all three files. Course names and descriptions live under `courses`, keyed by course id. Edit Spanish in `src/data/curriculum.json`, then run `node scripts/sync-course-translations.mjs` to refresh `es.json`. Edit English in `scripts/course-translations.en-GB.json` and `scripts/course-translations.en-US.json`, then run the same sync command.
+Las reglas completas están en `docs/i18n.md`, y la guía por tarea en `docs/editar-contenido.md`.

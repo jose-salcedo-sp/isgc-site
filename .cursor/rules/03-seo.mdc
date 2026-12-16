@@ -1,13 +1,13 @@
 ---
 description: SEO metadata and structured data conventions for this site.
-globs: ["src/app/**/*", "src/components/seo/**/*", "src/lib/site.ts"]
+globs: ["src/app/**/*", "src/components/seo/**/*", "src/lib/site.ts", "src/lib/i18n.ts", "src/lib/page-metadata.ts"]
 alwaysApply: false
 ---
 # SEO
 
-- Every route exports `metadata` with `title` (≤ 60 chars rendered) and `description` (≤ 160 chars).
-- Every route sets `alternates.canonical` to its path.
-- Structured data uses `next-seo` components or the local `<JsonLd>` server component — no hand-written `<meta>` tags in JSX.
-- New routes must be added to `src/app/sitemap.ts`.
+- Every route exports `generateMetadata` built with `pageMetadata` or `projectMetadata` (`src/lib/page-metadata.ts`): `title` ≤ 60 chars rendered with the ` | CSE` suffix, `description` between 120 and 160 chars. `src/lib/seo.test.ts` enforces both limits.
+- Every route sets `alternates.canonical` to its localized path and lists the three locales plus `x-default`.
+- Structured data uses the local `<JsonLd>` server component. No hand-written `<meta>` tags in JSX.
+- New fixed routes go in `sitePaths` (`src/lib/i18n.ts`), `routeConfig` (`src/app/sitemap.ts`) and `pageKey` (`src/lib/page-metadata.ts` and `src/lib/seo.test.ts`), with `pages.<key>.meta` in every dictionary.
 - Content-generated routes (e.g. `/proyectos/[slug]`) list items in `src/content/`; `sitemap.ts` and `src/lib/seo.test.ts` must include every locale × item URL.
 - JSON-LD claims must match visible page content.
