@@ -178,13 +178,14 @@ const homeFeaturedProjectSlugs = [
   "halberd-studios-colaboracion-up",
 ] as const;
 
-const homeFeaturedProjects = homeFeaturedProjectSlugs.map((slug) => {
-  const project = getProject(slug);
-  if (!project) {
-    throw new Error(`Featured home project not found: ${slug}`);
-  }
-  return project;
-});
+const featuredProjects = (locale: Locale) =>
+  homeFeaturedProjectSlugs.map((slug) => {
+    const project = getProject(slug, locale);
+    if (!project) {
+      throw new Error(`Featured home project not found: ${slug}`);
+    }
+    return project;
+  });
 
 const ProjectsSection = ({ dict, locale }: HomeCopy) => (
   <PageSection tone="marfil" id="proyectos">
@@ -200,7 +201,7 @@ const ProjectsSection = ({ dict, locale }: HomeCopy) => (
       </Link>
     </div>
     <ol className="border-grafito/15 mt-12 grid border-t">
-      {homeFeaturedProjects.map((project, index) => (
+      {featuredProjects(locale).map((project, index) => (
         <li
           key={project.slug}
           className="border-grafito/15 grid gap-3 border-b py-8 md:grid-cols-[4rem_minmax(0,6fr)_minmax(0,5fr)] md:gap-8 md:py-10"

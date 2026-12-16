@@ -86,8 +86,8 @@ export const ProjectDetailView = ({
         <ProjectShowcase
           cover={project.cover}
           labels={{ result: copy.resultTitle, team: copy.teamTitle }}
+          mediaLabels={copy.media}
           project={project}
-          showHeading={false}
         />
       </PageSection>
     </PageFrame>

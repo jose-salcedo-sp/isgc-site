@@ -294,39 +294,7 @@
       "title": "Efectos visuales"
     }
   ],
-  "mediaLab": [
-    {
-      "date": "2013",
-      "title": "Pirámide de Chichén Itzá"
-    },
-    {
-      "date": "2014",
-      "title": "LARVA Game Studios"
-    },
-    {
-      "date": "2014",
-      "title": "Montaña rusa virtual"
-    },
-    {
-      "date": "2015",
-      "title": "Fósiles en realidad aumentada"
-    }
-  ],
   "faqs": {
-    "alumnos": [
-      {
-        "answer": "Abre Tu Ruta Ideal para planear tus materias y solicita a Coordinación el plan oficial vigente.",
-        "question": "¿Dónde consulto mi plan de estudios?"
-      },
-      {
-        "answer": "Busca el trámite en Recursos para ver el área responsable y su acceso directo.",
-        "question": "¿A quién contacto para un trámite?"
-      },
-      {
-        "answer": "En Recursos, junto con los accesos de Tesorería y Servicios Escolares.",
-        "question": "¿Dónde veo reglamentos y servicios escolares?"
-      }
-    ],
     "aspirantes": [
       {
         "answer": "Programación, sistemas, datos y gráficas computacionales, con proyectos y fundamentos técnicos.",
@@ -611,11 +579,23 @@
       "projectLink": "Ver proyecto",
       "teamTitle": "Equipo",
       "resultTitle": "Resultado",
-      "realized": "Realizado en {date}.",
       "shareTitle": "¿Tienes un proyecto para mostrar?",
       "shareText": "Cuéntanos el problema, el proceso, el resultado y quién lo hizo.",
       "shareCta": "Escribe a Coordinación",
-      "shareSubject": "Proyecto CSE"
+      "shareSubject": "Proyecto CSE",
+      "media": {
+        "galleryAria": "Material del proyecto",
+        "photoTab": "Foto {n}",
+        "videoTab": "Video",
+        "modelTab": "Modelo 3D",
+        "videoAria": "Video del proyecto",
+        "videoFallback": "Tu navegador no puede reproducir este video.",
+        "modelExplore": "Explorar en 3D",
+        "modelHint": "Arrastra para girar. Rueda para acercar.",
+        "modelLoading": "Cargando modelo 3D…",
+        "modelError": "No se pudo cargar el modelo.",
+        "modelDownload": "Descarga el archivo .glb"
+      }
     },
     "avisos": {
       "meta": {

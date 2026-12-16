@@ -290,39 +290,7 @@
       "title": "Visual effects"
     }
   ],
-  "mediaLab": [
-    {
-      "date": "2013",
-      "title": "Chichén Itzá pyramid"
-    },
-    {
-      "date": "2014",
-      "title": "LARVA Game Studios"
-    },
-    {
-      "date": "2014",
-      "title": "Virtual roller coaster"
-    },
-    {
-      "date": "2015",
-      "title": "Fossils in augmented reality"
-    }
-  ],
   "faqs": {
-    "alumnos": [
-      {
-        "answer": "Open Tu Ruta Ideal to plan your modules and ask Coordination for the current official plan.",
-        "question": "Where can I check my study plan?"
-      },
-      {
-        "answer": "Look up the procedure in Resources to find the responsible office and its direct link.",
-        "question": "Whom do I contact for a procedure?"
-      },
-      {
-        "answer": "In Resources, together with the Treasury and School Services links.",
-        "question": "Where do I find regulations and school services?"
-      }
-    ],
     "aspirantes": [
       {
         "answer": "Programming, systems, data and computer graphics, through projects and technical foundations.",
@@ -607,11 +575,23 @@
       "projectLink": "View project",
       "teamTitle": "Team",
       "resultTitle": "Result",
-      "realized": "Completed in {date}.",
       "shareTitle": "Do you have a project to show?",
       "shareText": "Tell us the problem, the process, the result and who made it.",
       "shareCta": "Write to Coordination",
-      "shareSubject": "CSE project"
+      "shareSubject": "CSE project",
+      "media": {
+        "galleryAria": "Project material",
+        "photoTab": "Photo {n}",
+        "videoTab": "Video",
+        "modelTab": "3D model",
+        "videoAria": "Project video",
+        "videoFallback": "Your browser cannot play this video.",
+        "modelExplore": "Explore in 3D",
+        "modelHint": "Drag to rotate. Scroll to zoom.",
+        "modelLoading": "Loading 3D model…",
+        "modelError": "The model could not be loaded.",
+        "modelDownload": "Download the .glb file"
+      }
     },
     "avisos": {
       "meta": {

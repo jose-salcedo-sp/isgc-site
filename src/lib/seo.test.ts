@@ -4,7 +4,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 
 import sitemap from "@/app/sitemap";
-import { projects } from "@/content/projects";
+import { getProjectsByYear, projectSlugs } from "@/content/projects";
 import { getDictionary } from "@/lib/dictionary";
 import { locales, localizedPath, sitePaths } from "@/lib/i18n";
 import { siteLastModified, siteRoutes } from "@/lib/site";
@@ -94,7 +94,7 @@ const collectContentPageIssues = (pageFiles: string[]): string[] => {
 };
 
 const projectSiteRoutes = locales.flatMap((locale) =>
-  projects.map((project) => localizedPath(locale, `/proyectos/${project.slug}`))
+  projectSlugs.map((slug) => localizedPath(locale, `/proyectos/${slug}`))
 );
 
 describe("seo metadata", () => {
@@ -145,7 +145,7 @@ describe("seo metadata", () => {
     const issues: string[] = [];
 
     for (const locale of locales) {
-      for (const project of projects) {
+      for (const project of getProjectsByYear(locale)) {
         const pageTitle = project.metaTitle ?? project.title;
         const rendered = `${pageTitle}${titleSuffix}`;
         const { metaDescription } = project;
